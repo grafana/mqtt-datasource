@@ -127,8 +127,7 @@
         "component": "textarea",
         "placeholder": "-----BEGIN CERTIFICATE-----",
         "rows": 7
-      },
-      "requiredWhen": "secureJsonData_tlsClientKey != ''"
+      }
     },
     {
       "id": "secureJsonData_tlsClientKey",
@@ -143,8 +142,7 @@
         "component": "textarea",
         "placeholder": "-----BEGIN RSA PRIVATE KEY-----",
         "rows": 7
-      },
-      "requiredWhen": "secureJsonData_tlsClientCert != ''"
+      }
     },
     {
       "id": "jsonData_enableSecureSocksProxy",
