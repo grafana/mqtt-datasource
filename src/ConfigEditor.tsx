@@ -8,8 +8,7 @@ import {
   updateDatasourcePluginResetOption,
 } from '@grafana/data';
 import { ConfigSection, DataSourceDescription } from '@grafana/plugin-ui';
-import { Field, Input, SecretInput, SecureSocksProxySettings, Switch } from '@grafana/ui';
-import { Divider } from './Divider';
+import { Divider, Field, Input, SecretInput, SecureSocksProxySettings, Switch } from '@grafana/ui';
 import { TLSSecretsConfig } from './TLSConfig';
 import { MqttDataSourceOptions, MqttSecureJsonData } from './types';
 import { config } from '@grafana/runtime';
