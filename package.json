@@ -44,7 +44,7 @@
     "@types/react-dom": "18.3.7",
     "@typescript-eslint/eslint-plugin": "8.63.0",
     "@typescript-eslint/parser": "8.63.0",
-    "aedes": "1.1.1",
+    "aedes": "2.2.0",
     "copy-webpack-plugin": "14.0.0",
     "cspell": "10.0.1",
     "css-loader": "7.1.4",
