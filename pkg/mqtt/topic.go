@@ -19,6 +19,7 @@ type Message struct {
 // Topic represents a MQTT topic.
 type Topic struct {
 	Path         string `json:"topic"`
+	Name         string `json:"-"` // decoded MQTT topic, added as field label "topic"
 	StreamingKey string `json:"streamingKey,omitempty"`
 	Interval     time.Duration
 	Messages     []Message
@@ -37,7 +38,17 @@ func (t *Topic) ToDataFrame(logger log.Logger) (*data.Frame, error) {
 	if t.framer == nil {
 		t.framer = newFramer()
 	}
-	return t.framer.toFrame(t.Messages, logger)
+	frame, err := t.framer.toFrame(t.Messages, logger)
+	if err != nil || t.Name == "" {
+		return frame, err
+	}
+	for _, f := range frame.Fields {
+		if f.Type() == data.FieldTypeTime {
+			continue
+		}
+		f.Labels = data.Labels{"topic": t.Name}
+	}
+	return frame, nil
 }
 
 // TopicMap is a thread-safe map of topics

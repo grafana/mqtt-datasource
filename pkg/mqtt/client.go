@@ -156,6 +156,7 @@ func (c *client) Subscribe(reqPath string, logger log.Logger) (*Topic, error) {
 		return nil, backend.DownstreamErrorf("error decoding MQTT topic name %s: %s", t.Path, err)
 	}
 
+	t.Name = topic
 	logger.Debug("Subscribing to MQTT topic", "topic", topic)
 
 	if token := c.client.Subscribe(topic, 0, func(_ paho.Client, m paho.Message) {
